@@ -1,0 +1,162 @@
+<!-- <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>مراجعة الشراء</title>
+  <style>
+    body {font-family: Tahoma, sans-serif; background:#f4f4f9; padding:20px;}
+    .container {max-width: 800px; margin:auto;}
+    .product {display:flex; justify-content:space-between; align-items:center;
+              background:#fff; margin:10px 0; padding:15px; border-radius:10px; 
+              box-shadow:0 0 5px rgba(0,0,0,0.1);}
+    img {width:100px; border-radius:10px;}
+    .details {flex:1; padding:0 15px;}
+    h3 {margin:5px 0;}
+    .total {text-align:left; font-size:20px; font-weight:bold; margin-top:20px;}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🛒 مراجعة المشتريات</h2>
+    <div id="cartItems"></div>
+    <div class="total" id="totalPrice">الإجمالي: 0 ريال</div>
+    <br>
+  </div>
+  
+
+  <script>
+    // جلب المنتجات من localStorage
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    // دمج الكميات للمنتجات المكررة
+    let mergedCart = [];
+    cart.forEach(item => {
+      item.price = Number(item.price);
+      item.quantity = Number(item.quantity);
+      item.total = item.price * item.quantity;
+
+      let existing = mergedCart.find(p => p.name === item.name);
+      if(existing){
+        existing.quantity += item.quantity;
+        existing.total = existing.quantity * existing.price;
+      } else {
+        mergedCart.push({...item});
+      }
+    });
+
+    // عرض المنتجات
+    let container = document.getElementById("cartItems");
+    let total = 0;
+    mergedCart.forEach(product => {
+      total += product.total;
+      container.innerHTML += `
+        <div class="product">
+          <img src="${product.image}" alt="${product.name}">
+          <div class="details">
+            <h3>${product.name}</h3>
+            <p>السعر للوحدة: ${product.price} ريال</p>
+            <p>الكمية: ${product.quantity}</p>
+          </div>
+        </div>
+      `;
+    });
+
+    // عرض الإجمالي النهائي
+    document.getElementById("totalPrice").innerText = "الإجمالي: " + total + " ريال";
+  </script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>مراجعة الشراء</title>
+  <style>
+    body {font-family: Tahoma, sans-serif; background:#f4f4f9; padding:20px;}
+    .container {max-width: 800px; margin:auto;}
+    .product {display:flex; justify-content:space-between; align-items:center;
+              background:#fff; margin:10px 0; padding:15px; border-radius:10px; 
+              box-shadow:0 0 5px rgba(0,0,0,0.1);}
+    img {width:100px; border-radius:10px;}
+    .details {flex:1; padding:0 15px;}
+    h3 {margin:5px 0;}
+    .total {text-align:left; font-size:20px; font-weight:bold; margin-top:20px;}
+    .btn-confirm {
+      display:block;
+      width:100%;
+      padding:15px;
+      margin-top:20px;
+      background:#28a745;
+      color:#fff;
+      border:none;
+      border-radius:10px;
+      font-size:18px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+    .btn-confirm:hover {
+      background:#218838;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🛒 مراجعة المشتريات</h2>
+    <div id="cartItems"></div>
+    <div class="total" id="totalPrice">الإجمالي: 0 ريال</div>
+    <button class="btn-confirm" onclick="confirmPurchase()">تأكيد الشراء ✅</button>
+  </div>
+  
+
+  <script>
+    // جلب المنتجات من localStorage
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    // دمج الكميات للمنتجات المكررة
+    let mergedCart = [];
+    cart.forEach(item => {
+      item.price = Number(item.price);
+      item.quantity = Number(item.quantity);
+      item.total = item.price * item.quantity;
+
+      let existing = mergedCart.find(p => p.name === item.name);
+      if(existing){
+        existing.quantity += item.quantity;
+        existing.total = existing.quantity * existing.price;
+      } else {
+        mergedCart.push({...item});
+      }
+    });
+
+    // عرض المنتجات
+    let container = document.getElementById("cartItems");
+    let total = 0;
+    mergedCart.forEach(product => {
+      total += product.total;
+      container.innerHTML += `
+        <div class="product">
+          <img src="${product.image}" alt="${product.name}">
+          <div class="details">
+            <h3>${product.name}</h3>
+            <p>السعر للوحدة: ${product.price} ريال</p>
+            <p>الكمية: ${product.quantity}</p>
+          </div>
+        </div>
+      `;
+    });
+
+    // عرض الإجمالي النهائي
+    document.getElementById("totalPrice").innerText = "الإجمالي: " + total + " ريال";
+
+    // عند الضغط على زر التأكيد
+    function confirmPurchase(){
+      // ممكن تمسح السلة من التخزين بعد الشراء
+      localStorage.removeItem("cart");
+      // تحويل لصفحة النجاح
+      window.location.href = "success.html";
+    }
+  </script>
+</body>
+</html>
+

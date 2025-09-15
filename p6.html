@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>هاتف ذكي بكاميرا عالية الدقة – تصوير احترافي في كل لحظة</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      direction: rtl;
+      text-align: right;
+      background: #f8f8f8;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 700px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    img {
+      max-width: 200px;
+      display: block;
+      margin-bottom: 15px;
+    }
+    h1 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+    .price {
+      color: green;
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+    label {
+      font-weight: bold;
+    }
+    input {
+      padding: 5px;
+      margin: 10px 0;
+      width: 60px;
+      text-align: center;
+    }
+    button {
+      padding: 10px 20px;
+      background: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>هاتف ذكي بكاميرا عالية الدقة – تصوير احترافي في كل لحظة</h1>
+    <img src="assets/img/products/p6.jpg" alt="هاتف ذكي بكاميرا عالية الدقة – تصوير احترافي في كل لحظة">
+    <p class="price">السعر: 400 ريال</p>
+    
+    <label for="quantity">الكمية:</label>
+    <input type="number" id="quantity" value="1" min="1">
+    
+    <br>
+    <button onclick="addToCart()">شراء</button>
+  </div>
+
+  <script>
+    function addToCart() {
+      // المنتج الحالي
+      let product = {
+        name: "هاتف ذكي بكاميرا عالية الدقة – تصوير احترافي في كل لحظة",
+        price: 400,
+        quantity: Number(document.getElementById("quantity").value),
+        image: "assets/img/products/p6.jpg"
+      };
+
+      // ✅ مسح السلة القديمة لبدء عملية جديدة
+      localStorage.removeItem("cart");
+
+      // تخزين العملية الجديدة
+      localStorage.setItem("cart", JSON.stringify([product]));
+
+      // تحويل المستخدم إلى صفحة المراجعة
+      window.location.href = "register.html";
+    }
+  </script>
+</body>
+</html>

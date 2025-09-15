@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>تسجيل الدخول</title>
+  <style>
+    body {font-family: Tahoma, sans-serif; background:#f4f4f9; text-align:center; padding:50px;}
+    .form {background:#fff; padding:20px; border-radius:10px; max-width:400px; margin:auto; box-shadow:0 0 10px rgba(0,0,0,0.1);}
+    input {width:90%; padding:10px; margin:10px 0; border:1px solid #ccc; border-radius:5px;}
+    button {padding:10px 20px; background:#28a745; color:#fff; border:none; border-radius:5px; cursor:pointer;}
+    button:hover {background:#218838;}
+  </style>
+</head>
+<body>
+  <h2>تسجيل الدخول</h2>
+  <div class="form">
+    <input type="text" id="username" placeholder="اسم المستخدم" required>
+    <input type="password" id="password" placeholder="كلمة المرور" required>
+    <button onclick="login()">دخول</button>
+  </div>
+
+  <script>
+    function login() {
+      let user = document.getElementById("username").value;
+      let pass = document.getElementById("password").value;
+
+      let savedUser = JSON.parse(localStorage.getItem("user"));
+
+      if(savedUser && savedUser.username === user && savedUser.password === pass){
+        alert("تم تسجيل الدخول بنجاح ✅");
+        window.location.href = "review.html"; // الانتقال لصفحة مراجعة الشراء
+      } else {
+        alert("بيانات الدخول غير صحيحة ❌");
+      }
+    }
+  </script>
+</body>
+</html>
